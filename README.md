@@ -7,7 +7,7 @@
 
 OpenAI-compatible proxy that masks personal data (names, phone numbers, IDs, emails…) in prompts before they reach your chosen model provider and unmasks the answer; content is not stored, only counts.
 
-Official SDKs for **HiTechCloud AI Shield** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 3 endpoints in 3 groups, all generated from one manifest so every language behaves the same.
+Official SDKs for **HiTechCloud AI Shield** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 3 endpoints in 3 groups, all generated from one manifest so every language behaves the same.
 
 | | |
 |---|---|
@@ -30,18 +30,21 @@ Every option can also be passed to the client constructor. Requests time out aft
 
 ## Install
 
-Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk/releases); PHP packages are on Packagist and Rust crates on crates.io; publishing to npm, PyPI, Maven Central, NuGet and RubyGems is prepared and switches on once those registry tokens are configured.
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk/releases); PHP packages are on Packagist, Rust crates on crates.io, Kotlin artifacts on GitHub Packages, and the Swift package is used straight from the git tag; publishing to npm, PyPI, Maven Central, NuGet, RubyGems and pub.dev is prepared and switches on once those registry accounts are configured.
 
 | Language | Install |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk/releases/download/v0.1.0/hitechcloud-ai-shield-0.1.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-ai-shield @ git+https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk@v0.1.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-ai-shield-sdk/go@v0.1.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk/releases/download/v0.2.0/hitechcloud-ai-shield-0.2.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-ai-shield @ git+https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk@v0.2.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-ai-shield-sdk/go@v0.2.0` |
 | PHP 8.1+ | `composer require hitechcloud/ai-shield-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/ai-shield-sdk)) |
-| Java 17+ | download `hitechcloud-ai-shield-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-ai-shield:0.1.0` once published) |
-| C# / .NET 8 | download `HiTechCloud.AiShield.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.AiShield` once published) |
-| Ruby 3.1+ | `gem "hitechcloud-ai-shield", git: "https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | download `hitechcloud-ai-shield-0.2.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-ai-shield:0.2.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.AiShield.0.2.0.nupkg` from the release (`dotnet add package HiTechCloud.AiShield` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-ai-shield", git: "https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-ai-shield` ([crates.io](https://crates.io/crates/hitechcloud-ai-shield)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-ai-shield-kotlin:0.2.0")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk.git", from: "0.2.0")`, product `HiTechCloudAiShield` |
+| Dart 3.3+ / Flutter | `hitechcloud_ai_shield: {git: {url: https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_ai_shield` once on pub.dev) |
 
 ## Quick start
 
@@ -70,7 +73,28 @@ client, err := aishield.NewClient(aishield.Options{}) // reads HITECHCLOUD_AI_SH
 result, err := client.Models.ListModels(ctx)
 ```
 
-Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+**Kotlin**
+
+```kotlin
+val client = AiShield() // reads HITECHCLOUD_AI_SHIELD_*
+val result = client.models.listModels() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try AiShield() // reads HITECHCLOUD_AI_SHIELD_*
+let result = try await client.models.listModels()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = AiShield(); // reads HITECHCLOUD_AI_SHIELD_*
+final result = await client.models.listModels();
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
 ## Endpoints
 
