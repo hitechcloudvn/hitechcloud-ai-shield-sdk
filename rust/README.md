@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud AI Shield. Async (Tokio + reqwest with rustls)
 
 ```toml
 [dependencies]
-hitechcloud-ai-shield = { git = "https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk" }
+hitechcloud-ai-shield = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
