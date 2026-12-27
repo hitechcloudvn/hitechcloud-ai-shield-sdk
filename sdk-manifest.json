@@ -1,0 +1,116 @@
+{
+  "key": "ai-shield",
+  "title": "HiTechCloud AI Shield",
+  "summary_en": "OpenAI-compatible proxy that masks personal data (names, phone numbers, IDs, emails…) in prompts before they reach your chosen model provider and unmasks the answer; content is not stored, only counts.",
+  "summary_vi": "Proxy tương thích OpenAI che dữ liệu cá nhân (tên, số điện thoại, CCCD, email…) trong câu hỏi trước khi gửi tới nhà cung cấp mô hình bạn chọn và khôi phục trong câu trả lời; không lưu nội dung, chỉ lưu số đếm.",
+  "products": [],
+  "portal": "https://ai-shield.hitechcloud.vn",
+  "docs": null,
+  "base_url": "https://ai-shield-api.hitechcloud.vn/v1",
+  "env_prefix": "HITECHCLOUD_AI_SHIELD",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "hcs_<8 hex>_<40 hex>"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\":{\"message\":\"<text>\",\"type\":\"ai_shield_error\",\"code\":\"<code>\"}}  (invalid_api_key 401, service_suspended 403, upstream_disabled 409, too_large 413, bad_json/messages_required/bad_message/input_must_be_text 400, rate_limited/quota_exceeded 429, upstream_* 502). Upstream 4xx/5xx bodies are passed through as-is.",
+  "endpoints": [
+    {
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "messages",
+          "type": "array<object>",
+          "required": true,
+          "description": "Non-empty list of message objects (OpenAI format)"
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "description": "Model name of your upstream provider"
+        },
+        {
+          "name": "stream",
+          "type": "boolean",
+          "required": false,
+          "description": "true → text/event-stream"
+        },
+        {
+          "name": "*",
+          "type": "any",
+          "required": false,
+          "description": "Other OpenAI parameters are forwarded unchanged"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "createChatCompletion",
+      "group": "chat",
+      "method": "POST",
+      "path": "/chat/completions",
+      "summary_en": "OpenAI-compatible chat completion; messages (content, tool calls, reasoning) are masked before forwarding, the answer is unmasked. stream=true returns SSE.",
+      "summary_vi": "Chat completion tương thích OpenAI; messages được che trước khi chuyển tiếp, câu trả lời được khôi phục. stream=true trả SSE.",
+      "response_headers": [
+        "X-Hitechcloud-Data-Region",
+        "X-Hitechcloud-Masked"
+      ]
+    },
+    {
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "input",
+          "type": "string|array<string>",
+          "required": true,
+          "description": "Text or list of texts"
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "description": "Embedding model of your upstream provider"
+        },
+        {
+          "name": "*",
+          "type": "any",
+          "required": false,
+          "description": "Other parameters forwarded unchanged"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "createEmbedding",
+      "group": "embeddings",
+      "method": "POST",
+      "path": "/embeddings",
+      "summary_en": "OpenAI-compatible embeddings; input text is masked before forwarding.",
+      "summary_vi": "Embeddings tương thích OpenAI; input được che trước khi chuyển tiếp."
+    },
+    {
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "listModels",
+      "group": "models",
+      "method": "GET",
+      "path": "/models",
+      "summary_en": "Model list of the upstream provider bound to the key (passed through).",
+      "summary_vi": "Danh sách mô hình của nhà cung cấp gắn với khoá (chuyển tiếp nguyên)."
+    }
+  ],
+  "webhook": null,
+  "rate_limits_en": "Per key: plan rpm (default 60 requests/min) and requests_per_month (default 50,000); 20 failed auth attempts/min per IP. Body ≤2 MB.",
+  "rate_limits_vi": "Theo khoá: rpm của gói (mặc định 60 yêu cầu/phút) và requests_per_month (mặc định 50.000); 20 lần sai khoá/phút/IP. Thân ≤ 2 MB.",
+  "sandbox": false
+}
