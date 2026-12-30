@@ -1,32 +1,31 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud AI Shield SDK: Mask personal data before a prompt reaches your model provider, from 11 languages"></p>
 
 # HiTechCloud AI Shield SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Client libraries for HiTechCloud AI Shield, an OpenAI-compatible proxy that masks names, phone numbers, citizen IDs and emails in prompts and restores them in the answer. For teams that use an outside model provider with customer data in the text. You need an AI Shield key bound to one provider.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-ai-shield-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-ai-shield-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What passes through the shield: Masking and restoring; Chat completions; Embeddings; Content is not stored; Server and mobile languages; Careful retries"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Your app sends text → Shield masks it → Provider answers → Answer is restored"></p>
+
+## At a glance
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-ai-shield-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-OpenAI-compatible proxy that masks personal data (names, phone numbers, IDs, emails…) in prompts before they reach your chosen model provider and unmasks the answer; content is not stored, only counts.
-
-Official SDKs for **HiTechCloud AI Shield** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 3 endpoints in 3 groups, all generated from one manifest so every language behaves the same.
-
-| | |
-|---|---|
+| Item | Value |
+| --- | --- |
 | API base URL | `https://ai-shield-api.hitechcloud.vn/v1` |
-| Authentication | `Authorization: Bearer hcs_<8 hex>_<40 hex>` |
+| Authentication | Bearer token: `hcs_…` |
 | Portal (keys, settings) | <https://ai-shield.hitechcloud.vn> |
 | Documentation | <https://developers.hitechcloud.vn/sdk> |
 | Laravel package | [hitechcloudvn/hitechcloud-ai-shield-laravel](https://github.com/hitechcloudvn/hitechcloud-ai-shield-laravel) |
-
-## Configuration
-
-| Environment variable | Meaning |
-|---|---|
-| `HITECHCLOUD_AI_SHIELD_URL` | Base URL (default `https://ai-shield-api.hitechcloud.vn/v1`) |
-| `HITECHCLOUD_AI_SHIELD_KEY` | API key (hcs_<8 hex>_<40 hex>) |
-
-Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
-
-> Each key is bound to one upstream provider configured in the portal (base URL + provider key, sealed). Works with any OpenAI SDK by setting base_url. Errors use the OpenAI error shape; Vietnamese messages by default, English with Accept-Language: en.
 
 ## Install
 
@@ -96,6 +95,17 @@ final result = await client.models.listModels();
 
 Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_AI_SHIELD_URL` | Base URL (default `https://ai-shield-api.hitechcloud.vn/v1`) |
+| `HITECHCLOUD_AI_SHIELD_KEY` | API key: `hcs_…` |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> Each key is bound to one upstream provider configured in the portal (base URL and provider key, stored sealed). The API also works with any OpenAI SDK when you set its base URL. Errors use the OpenAI error shape; messages are Vietnamese by default and English with `Accept-Language: en`.
+
 ## Endpoints
 
 | Group | Method | Path | Description |
@@ -109,6 +119,7 @@ Call any other path with the generic `request` method of each client.
 ## Errors
 
 HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error":{"message":"<text>","type":"ai_shield_error","code":"<code>"}}  (invalid_api_key 401, service_suspended 403, upstream_disabled 409, too_large 413, bad_json/messages_required/bad_message/input_must_be_text 400, rate_limited/quota_exceeded 429, upstream_* 502). Upstream 4xx/5xx bodies are passed through as-is.`.
+
 ## Limits
 
 Per key: plan rpm (default 60 requests/min) and requests_per_month (default 50,000); 20 failed auth attempts/min per IP. Body ≤2 MB.
@@ -124,3 +135,7 @@ The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`]
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
