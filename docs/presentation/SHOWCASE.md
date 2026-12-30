@@ -15,7 +15,6 @@ Download: [PowerPoint](hitechcloud-ai-shield-sdk-en.pptx) · [PDF](hitechcloud-a
 | Customer names and phone numbers go to the model provider as typed | They are masked before the request leaves AI Shield |
 | Each team writes its own regular expressions to clean text | One proxy masks and restores, your code keeps the OpenAI format |
 | Request code is copied from a wiki page and slowly diverges | A tested client per language, all generated from the same manifest |
-| A 429 answer stops the whole script | The client waits for Retry-After and tries again, up to 3 times |
 
 ## What passes through the shield
 

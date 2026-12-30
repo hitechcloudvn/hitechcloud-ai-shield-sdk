@@ -15,7 +15,6 @@ Tải về: [PowerPoint](hitechcloud-ai-shield-sdk-vi.pptx) · [PDF](hitechcloud
 | Tên và số điện thoại khách được gửi nguyên văn tới nhà cung cấp mô hình | Dữ liệu được che trước khi yêu cầu rời AI Shield |
 | Mỗi đội tự viết biểu thức chính quy để làm sạch văn bản | Một proxy lo việc che và khôi phục, code của bạn giữ nguyên định dạng OpenAI |
 | Đoạn mã gọi API chép từ wiki rồi mỗi nơi sửa một kiểu | Mỗi ngôn ngữ có client kèm kiểm thử, sinh từ cùng một manifest |
-| Gặp mã 429 là cả script dừng | Client chờ theo Retry-After rồi thử lại, tối đa 3 lần |
 
 ## Những gì đi qua lớp che
 
